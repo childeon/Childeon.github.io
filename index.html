@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Childeon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FDFAF5;
+    --cream-mid: #FFF8EE;
+    --cream-deep: #FFF1D6;
+    --amber-light: #FAEEDA;
+    --amber: #EF9F27;
+    --amber-mid: #BA7517;
+    --amber-dark: #854F0B;
+    --brown-mid: #633806;
+    --brown-deep: #412402;
+    --coral: #F0997B;
+    --sage: #97C459;
+    --pink: #ED93B1;
+    --border: #E8DFC8;
+    --border-hover: #D4A85A;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--brown-deep);
+    min-height: 100vh;
+  }
+
+  /* NAV */
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 48px;
+    border-bottom: 0.5px solid var(--border);
+    position: sticky;
+    top: 0;
+    background: var(--cream);
+    z-index: 100;
+  }
+
+  .nav-logo {
+    font-family: 'Lora', serif;
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--brown-deep);
+    cursor: pointer;
+    letter-spacing: 0.01em;
+  }
+
+  .nav-back {
+    font-size: 13px;
+    color: var(--amber-mid);
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.15s;
+  }
+
+  .nav-back:hover { color: var(--brown-mid); }
+  .nav-back .arrow { font-size: 15px; }
+
+  /* PAGES */
+  .page { display: none; animation: fadeIn 0.3s ease; }
+  .page.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* HOME */
+  .hero {
+    padding: 72px 48px 56px;
+    max-width: 640px;
+  }
+
+  .hero-bar {
+    width: 32px;
+    height: 3px;
+    background: var(--amber);
+    border-radius: 2px;
+    margin-bottom: 24px;
+  }
+
+  .hero-name {
+    font-family: 'Lora', serif;
+    font-size: 52px;
+    font-weight: 500;
+    color: var(--brown-deep);
+    line-height: 1.05;
+    margin-bottom: 22px;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-sub {
+    font-size: 16px;
+    color: var(--brown-mid);
+    line-height: 1.8;
+    font-weight: 300;
+    margin-bottom: 8px;
+  }
+
+  .hero-zh {
+    font-family: 'Lora', serif;
+    font-size: 14px;
+    color: var(--amber-mid);
+    font-style: italic;
+    letter-spacing: 0.04em;
+  }
+
+  .blocks-wrap {
+    padding: 0 48px 72px;
+  }
+
+  .blocks-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    max-width: 580px;
+  }
+
+  .block {
+    background: var(--cream-mid);
+    border: 0.5px solid var(--border);
+    border-radius: 18px;
+    padding: 32px 26px 28px;
+    cursor: pointer;
+    position: relative;
+    transition: background 0.18s, border-color 0.18s, transform 0.18s;
+    overflow: hidden;
+  }
+
+  .block::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 100%;
+    border-radius: 18px 0 0 18px;
+  }
+
+  .block-work::before   { background: var(--amber); }
+  .block-hobbies::before { background: var(--coral); }
+  .block-learning::before { background: var(--sage); }
+  .block-connect::before { background: var(--pink); }
+
+  .block:hover {
+    background: var(--cream-deep);
+    border-color: var(--border-hover);
+    transform: translateY(-2px);
+  }
+
+  .block-num {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--amber-mid);
+    margin-bottom: 12px;
+  }
+
+  .block-title {
+    font-family: 'Lora', serif;
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--brown-deep);
+    margin-bottom: 8px;
+  }
+
+  .block-hint {
+    font-size: 12px;
+    color: var(--amber-dark);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  .block-arrow {
+    position: absolute;
+    top: 28px;
+    right: 24px;
+    font-size: 16px;
+    color: var(--border-hover);
+    transition: transform 0.18s, color 0.18s;
+  }
+
+  .block:hover .block-arrow {
+    transform: translate(3px, -3px);
+    color: var(--amber-mid);
+  }
+
+  /* SECTION PAGES */
+  .section-hero {
+    padding: 56px 48px 40px;
+    border-bottom: 0.5px solid var(--border);
+    margin-bottom: 40px;
+  }
+
+  .section-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--amber-mid);
+    margin-bottom: 14px;
+  }
+
+  .section-title {
+    font-family: 'Lora', serif;
+    font-size: 38px;
+    font-weight: 500;
+    color: var(--brown-deep);
+    margin-bottom: 12px;
+  }
+
+  .section-desc {
+    font-size: 15px;
+    color: var(--brown-mid);
+    line-height: 1.75;
+    font-weight: 300;
+    max-width: 520px;
+  }
+
+  /* PROJECT CARDS */
+  .projects-wrap {
+    padding: 0 48px 72px;
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 14px;
+  }
+
+  .project-card {
+    background: var(--cream-mid);
+    border: 0.5px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 20px;
+    transition: background 0.15s, border-color 0.15s;
+  }
+
+  .project-card:hover {
+    background: var(--cream-deep);
+    border-color: var(--border-hover);
+  }
+
+  .project-tag {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+    display: inline-block;
+  }
+
+  .project-title {
+    font-family: 'Lora', serif;
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--brown-deep);
+    margin-bottom: 6px;
+  }
+
+  .project-desc {
+    font-size: 13px;
+    color: var(--amber-dark);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  .project-link {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 12px;
+    color: var(--amber-mid);
+    text-decoration: none;
+    border-bottom: 0.5px solid var(--border-hover);
+    padding-bottom: 1px;
+    transition: color 0.15s;
+  }
+
+  .project-link:hover { color: var(--brown-mid); }
+
+  /* tag color variants */
+  .tag-ai      { background: #FAEEDA; color: #633806; }
+  .tag-ml      { background: #FAECE7; color: #712B13; }
+  .tag-opt     { background: #EAF3DE; color: #27500A; }
+  .tag-analytics { background: #E6F1FB; color: #0C447C; }
+  .tag-pm      { background: #EEEDFE; color: #3C3489; }
+  .tag-policy  { background: #FBEAF0; color: #72243E; }
+  .tag-app     { background: #FAECE7; color: #712B13; }
+  .tag-art     { background: #FAEEDA; color: #633806; }
+  .tag-game    { background: #EAF3DE; color: #27500A; }
+  .tag-personality { background: #FBEAF0; color: #72243E; }
+  .tag-curriculum  { background: #EAF3DE; color: #27500A; }
+  .tag-culture { background: #FAEEDA; color: #633806; }
+  .tag-media   { background: #FBEAF0; color: #72243E; }
+  .tag-about   { background: #F1EFE8; color: #444441; }
+
+  /* CONNECT PAGE */
+  .connect-wrap {
+    padding: 0 48px 72px;
+    max-width: 520px;
+  }
+
+  .connect-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 20px;
+    background: var(--cream-mid);
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 10px;
+    text-decoration: none;
+    transition: background 0.15s, border-color 0.15s;
+  }
+
+  .connect-item:hover {
+    background: var(--cream-deep);
+    border-color: var(--border-hover);
+  }
+
+  .connect-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--amber-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+
+  .connect-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--brown-deep);
+  }
+
+  .connect-sub {
+    font-size: 12px;
+    color: var(--amber-dark);
+    margin-top: 2px;
+    font-weight: 300;
+  }
+
+  .connect-arrow {
+    margin-left: auto;
+    font-size: 14px;
+    color: var(--border-hover);
+  }
+
+  /* MEDIA LOG */
+  .media-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+    padding: 0 48px 72px;
+  }
+
+  .media-card {
+    background: var(--cream-mid);
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+  }
+
+  .media-type {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--amber-mid);
+    margin-bottom: 6px;
+  }
+
+  .media-title {
+    font-family: 'Lora', serif;
+    font-size: 15px;
+    color: var(--brown-deep);
+    margin-bottom: 4px;
+  }
+
+  .media-rating {
+    font-size: 12px;
+    color: var(--amber);
+    letter-spacing: 0.05em;
+  }
+
+  .media-note {
+    font-size: 12px;
+    color: var(--amber-dark);
+    margin-top: 6px;
+    font-weight: 300;
+    line-height: 1.5;
+  }
+
+  /* ABOUT */
+  .about-wrap {
+    padding: 0 48px 72px;
+    max-width: 600px;
+  }
+
+  .about-block {
+    margin-bottom: 36px;
+  }
+
+  .about-label {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--amber-mid);
+    margin-bottom: 10px;
+  }
+
+  .about-text {
+    font-size: 15px;
+    color: var(--brown-mid);
+    line-height: 1.85;
+    font-weight: 300;
+  }
+
+  /* DIVIDER */
+  .sub-divider {
+    height: 0.5px;
+    background: var(--border);
+    margin: 32px 48px;
+  }
+
+  .sub-section-label {
+    padding: 0 48px;
+    margin-bottom: 16px;
+  }
+
+  .sub-section-label span {
+    font-size: 11px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--amber-mid);
+  }
+
+  @media (max-width: 600px) {
+    nav { padding: 16px 20px; }
+    .hero, .section-hero { padding-left: 20px; padding-right: 20px; }
+    .blocks-wrap, .projects-wrap, .connect-wrap, .media-grid, .about-wrap { padding-left: 20px; padding-right: 20px; }
+    .blocks-grid { grid-template-columns: 1fr; }
+    .hero-name { font-size: 38px; }
+    .sub-divider { margin: 24px 20px; }
+    .sub-section-label { padding: 0 20px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo" onclick="showPage('home')">Childeon</span>
+  <span class="nav-back" id="nav-back" onclick="showPage('home')">
+    <span class="arrow">←</span> home
+  </span>
+</nav>
+
+<!-- HOME -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-bar"></div>
+    <h1 class="hero-name">Childeon</h1>
+    <p class="hero-sub">To explore the world with perpetual wonder —<br>and our paths crossing, even briefly, is a beautiful thing.</p>
+    <p class="hero-zh">相逢一场也是美事一桩</p>
+  </div>
+
+  <div class="blocks-wrap">
+    <div class="blocks-grid">
+      <div class="block block-work" onclick="showPage('work')">
+        <span class="block-arrow">↗</span>
+        <p class="block-num">01</p>
+        <p class="block-title">Work</p>
+        <p class="block-hint">AI engineering, ML, optimization, analytics</p>
+      </div>
+      <div class="block block-hobbies" onclick="showPage('hobbies')">
+        <span class="block-arrow">↗</span>
+        <p class="block-num">02</p>
+        <p class="block-title">Hobbies</p>
+        <p class="block-hint">Apps, art, music, games, personality</p>
+      </div>
+      <div class="block block-learning" onclick="showPage('learning')">
+        <span class="block-arrow">↗</span>
+        <p class="block-num">03</p>
+        <p class="block-title">Learning</p>
+        <p class="block-hint">Curricula, deep dives, perpetual curiosity</p>
+      </div>
+      <div class="block block-connect" onclick="showPage('connect')">
+        <span class="block-arrow">↗</span>
+        <p class="block-num">04</p>
+        <p class="block-title">Connect</p>
+        <p class="block-hint">Media log, about me, reach out</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WORK -->
+<div class="page" id="page-work">
+  <div class="section-hero">
+    <p class="section-eyebrow">01 — work</p>
+    <h2 class="section-title">Work</h2>
+    <p class="section-desc">Things I've built professionally — AI systems, ML pipelines, optimization models, and more.</p>
+  </div>
+
+  <div class="sub-section-label"><span>AI engineering</span></div>
+  <div class="projects-wrap">
+    <div class="projects-grid">
+      <div class="project-card">
+        <span class="project-tag tag-ai">AI engineering</span>
+        <p class="project-title">CodeSense</p>
+        <p class="project-desc">Multi-agent code review system built with LangGraph. Agentic pipelines, production RAG, and evaluation harnesses.</p>
+      </div>
+      <div class="project-card">
+        <span class="project-tag tag-ai">AI agents</span>
+        <p class="project-title">LangGraph multi-agent systems</p>
+        <p class="project-desc">Architectural and design-focused work building multi-agent workflows for complex reasoning tasks.</p>
+      </div>
+      <div class="project-card">
+        <span class="project-tag tag-ai">LLM fine-tuning</span>
+        <p class="project-title">Mistral-7B style bot</p>
+        <p class="project-desc">Fine-tuned Mistral-7B with LoRA on Discord chat data to mimic writing styles. Deployed as a Discord bot via Hugging Face Spaces.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub-divider"></div>
+  <div class="sub-section-label"><span>Machine learning</span></div>
+  <div class="projects-wrap">
+    <div class="projects-grid">
+      <div class="project-card">
+        <span class="project-tag tag-ml">ML pipelines</span>
+        <p class="project-title">Churn prediction pipeline</p>
+        <p class="project-desc">End-to-end churn prediction system with leakage-free design, horizon definition modules, and binary target encoding.</p>
+      </div>
+      <div class="project-card">
+        <span class="project-tag tag-analytics">analytics</span>
+        <p class="project-title">LLM marketplace discovery</p>
+        <p class="project-desc">Research into LLM-mediated discovery effects on marketplace outcomes, with mechanism design and attribution modeling.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub-divider"></div>
+  <div class="sub-section-label"><span>Optimization</span></div>
+  <div class="projects-wrap">
+    <div class="projects-grid">
+      <div class="project-card">
+        <span class="project-tag tag-opt">optimization</span>
+        <p class="project-title">AlphaOPT</p>
+        <p class="project-desc">Research at the intersection of LLMs and combinatorial optimization. Collaborating with mentors at the frontier of the field.</p>
+      </div>
+      <div class="project-card">
+        <span class="project-tag tag-opt">integer programming</span>
+        <p class="project-title">NYC childcare desert optimizer</p>
+        <p class="project-desc">Gurobi MIP model to optimally site new childcare facilities in NYC childcare deserts. IEOR capstone project.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub-divider"></div>
+  <div class="sub-section-label"><span>Other</span></div>
+  <div class="projects-wrap">
+    <div class="projects-grid">
+      <div class="project-card">
+        <span class="project-tag tag-analytics">analytics</span>
+        <p class="project-title">AI shopper behavior</p>
+        <p class="project-desc">Logistic regression analysis on AI shopper behavior for a pricing assignment in business analytics.</p>
+      </div>
+      <div class="project-card">
+        <span class="project-tag tag-policy">AI policy</span>
+        <p class="project-title">AI regulatory research</p>
+        <p class="project-desc">Research and writing at the intersection of AI systems and governance — a hybrid profile bridging production AI and policy.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HOBBIES -->
+<div class="page" id="page-hobbies">
+  <div class="section-hero">
+    <p class="section-eyebrow">02 — hobbies</p>
+    <h2 class="section-title">Hobbies</h2>
+    <p class="section-desc">Things I build, make, and play with for the love of it.</p>
+  </div>
+
+  <div class="sub-section-label"><span>Apps & tools</span></div>
+  <div class="projects-wrap">
+    <div class="projects-grid">
+      <div class="project-card">
+        <span class="project-tag tag-app">web app</span>
+        <p class="project-title">TypePage</p>
+        <p class="project-desc">Personality typology profile platform with multi-system voting. Built in React, TypeScript, and Firebase from scratch.</p>
+      </div>
+      <div class="project-card">
+        <span class="project-tag tag-app">web app</span>
+        <p class="project-title">StockUp</p>
+        <p class="project-desc">A replenishment tracker for material resources — never run out of what matters.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub-divider"></div>
+  <div class="sub-section-label"><span>Games & experiences</span></div>
+  <div class="projects-wrap">
+    <div class="projects-grid">
+      <div class="project-card">
+        <span class="project-tag tag-game">game</span>
+        <p class="project-title">Murder mystery bot</p>
+        <p class="project-desc">A bot that runs murder mystery events — distributing evidence, managing clues, and keeping players on their toes.</p>
+      </div>
+      <div class="project-card">
+        <span class="project-tag tag-personality">personality</span>
+        <p class="project-title">Socionics test</p>
+        <p class="project-desc">A weighted pairwise graph-based personality typing tool rooted in Socionics. Built and later acquired.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub-divider"></div>
+  <div class="sub-section-label"><span>Art & music</span></div>
+  <div class="projects-wrap">
+    <div class="projects-grid">
+      <div class="project-card">
+        <span class="project-tag tag-art">optimization art</span>
+        <p class="project-title">Optimization art</p>
+        <p class="project-desc">Visual art generated through mathematical optimization — finding beauty in constraint satisfaction.</p>
+      </div>
+      <div class="project-card">
+        <span class="project-tag tag-art">math music</span>
+        <p class="project-title">Music + math</p>
+        <p class="project-desc">Exploring musical structures that emerge from mathematical patterns. Where Fourier meets feeling.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LEARNING -->
+<div class="page" id="page-learning">
+  <div class="section-hero">
+    <p class="section-eyebrow">03 — learning</p>
+    <h2 class="section-title">Learning</h2>
+    <p class="section-desc">I believe learning never stops. Here's what I've been studying, building, and teaching myself.</p>
+  </div>
+
+  <div class="sub-section-label"><span>Curricula</span></div>
+  <div class="projects-wrap">
+    <div class="projects-grid">
+      <div class="project-card">
+        <span class="project-tag tag-curriculum">curriculum</span>
+        <p class="project-title">Real Life University</p>
+        <p class="project-desc">A self-directed 52-week study curriculum spanning economics, finance, physical sciences, and civilization. No passive consumption — teach, test, apply.</p>
+      </div>
+      <div class="project-card">
+        <span class="project-tag tag-culture">culture</span>
+        <p class="project-title">Hobby & Culture University</p>
+        <p class="project-desc">A living knowledge base covering entertainment, culture, and the full breadth of human interests. Built to talk to anyone about anything.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub-divider"></div>
+  <div class="sub-section-label"><span>Deep dives</span></div>
+  <div class="projects-wrap">
+    <div class="projects-grid">
+      <div class="project-card">
+        <span class="project-tag tag-curriculum">finance</span>
+        <p class="project-title">Financial markets</p>
+        <p class="project-desc">Working through Robert Shiller's Yale course on financial markets with active recall quizzes and spaced repetition.</p>
+      </div>
+      <div class="project-card">
+        <span class="project-tag tag-curriculum">energy</span>
+        <p class="project-title">Energy economics</p>
+        <p class="project-desc">MIT energy course module plus a deep dive into electrical grid economics and Ray Dalio's macro framework.</p>
+      </div>
+      <div class="project-card">
+        <span class="project-tag tag-curriculum">mathematics</span>
+        <p class="project-title">Integer programming</p>
+        <p class="project-desc">IEOR coursework on integer programming and optimization — theory through application in real-world models.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONNECT -->
+<div class="page" id="page-connect">
+  <div class="section-hero">
+    <p class="section-eyebrow">04 — connect</p>
+    <h2 class="section-title">Connect</h2>
+    <p class="section-desc">相逢一场也是美事一桩 — our crossing paths is already something worth celebrating.</p>
+  </div>
+
+  <div class="about-wrap">
+    <div class="about-block">
+      <p class="about-label">About</p>
+      <p class="about-text">Columbia MSDS candidate. I build AI systems, study the world obsessively, and believe that curiosity is the best compass. I run a study community called LockedIn, organize murder mystery events, and am somewhere in the middle of a self-designed curriculum spanning everything from financial markets to Socionics.</p>
+    </div>
+    <div class="about-block">
+      <p class="about-label">Find me</p>
+      <a class="connect-item" href="https://github.com/Childeon" target="_blank">
+        <div class="connect-icon">⌥</div>
+        <div>
+          <p class="connect-label">GitHub</p>
+          <p class="connect-sub">github.com/Childeon</p>
+        </div>
+        <span class="connect-arrow">↗</span>
+      </a>
+      <a class="connect-item" href="mailto:hello@childeon.com">
+        <div class="connect-icon">✉</div>
+        <div>
+          <p class="connect-label">Email</p>
+          <p class="connect-sub">say hello</p>
+        </div>
+        <span class="connect-arrow">↗</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="sub-divider"></div>
+  <div class="sub-section-label"><span>Media log</span></div>
+  <div class="media-grid">
+    <div class="media-card">
+      <p class="media-type">book</p>
+      <p class="media-title">Thinking, Fast and Slow</p>
+      <p class="media-rating">★★★★★</p>
+      <p class="media-note">Changed how I think about thinking.</p>
+    </div>
+    <div class="media-card">
+      <p class="media-type">book</p>
+      <p class="media-title">The Almanack of Naval Ravikant</p>
+      <p class="media-rating">★★★★☆</p>
+      <p class="media-note">Wealth and happiness as learnable skills.</p>
+    </div>
+    <div class="media-card">
+      <p class="media-type">film</p>
+      <p class="media-title">Your Name</p>
+      <p class="media-rating">★★★★★</p>
+      <p class="media-note">相逢一场也是美事一桩.</p>
+    </div>
+    <div class="media-card">
+      <p class="media-type">film</p>
+      <p class="media-title">Arrival</p>
+      <p class="media-rating">★★★★★</p>
+      <p class="media-note">Language shapes how you experience time.</p>
+    </div>
+    <div class="media-card">
+      <p class="media-type">add yours</p>
+      <p class="media-title">— placeholder —</p>
+      <p class="media-rating">☆☆☆☆☆</p>
+      <p class="media-note">Fill in your actual media log here.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  function showPage(name) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + name).classList.add('active');
+    const back = document.getElementById('nav-back');
+    if (name === 'home') {
+      back.style.display = 'none';
+    } else {
+      back.style.display = 'flex';
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
